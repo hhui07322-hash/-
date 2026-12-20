@@ -1,0 +1,13 @@
+{
+  "name": "shiguang-personality-test",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Responsive Chinese playful personality quiz",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

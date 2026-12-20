@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#7667d8">
+  <title>拾光人格实验室 · 趣味人格测试</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="拾光人格实验室首页"><span class="brand-mark">✳</span><span>拾光人格实验室</span></a>
+      <button class="text-button" id="historyNav">测试记录</button>
+    </header>
+
+    <main>
+      <section id="homeView" class="view active">
+        <div class="hero">
+          <div class="eyebrow">PERSONALITY PLAYGROUND · NO RIGHT ANSWERS</div>
+          <h1>认识自己，<br><span>从一个小小的选择开始。</span></h1>
+          <p>用 24 道生活情境题，发现你处理关系、压力与日常选择时的偏好。轻松玩一玩，不给你的人生盖章。</p>
+          <div class="hero-art" aria-hidden="true">
+            <div class="orb orb-a"></div><div class="orb orb-b"></div><div class="orbit">✦</div>
+            <div class="art-card"><span>你的内在地图</span><strong>探索中…</strong><div class="mini-bars"><i></i><i></i><i></i><i></i><i></i></div></div>
+          </div>
+          <div class="hero-actions">
+            <button class="primary-button" id="startBtn">开始测试 <span>→</span></button>
+            <span class="small-note">约 4–6 分钟 · 可随时重新测试</span>
+          </div>
+          <div class="trust-row"><span>✦ 24 道情境题</span><span>✦ 6 个性格维度</span><span>✦ 即时生成报告</span></div>
+        </div>
+        <div class="intro-grid">
+          <article><span class="feature-icon">◉</span><h3>看见偏好</h3><p>从具体选择中观察你的行为倾向。</p></article>
+          <article><span class="feature-icon">⌁</span><h3>读懂组合</h3><p>六个维度一起构成你的性格地图。</p></article>
+          <article><span class="feature-icon">↗</span><h3>留住变化</h3><p>保存每次结果，看看自己如何变化。</p></article>
+        </div>
+        <p class="disclaimer">说明：这是用于自我探索与娱乐的原创趣味测验，不是临床心理测验，也不能用于诊断或重要决策。</p>
+      </section>
+
+      <section id="quizView" class="view">
+        <div class="quiz-head">
+          <button class="back-button" id="quitBtn">← 退出</button>
+          <div class="progress-copy"><span id="progressText">第 1 / 24 题</span><span id="progressPct">4%</span></div>
+          <div class="progress-track"><div id="progressBar"></div></div>
+        </div>
+        <div class="question-wrap">
+          <div class="question-kicker" id="questionCategory">日常选择</div>
+          <h2 id="questionText"></h2>
+          <p class="question-hint">选最接近你真实反应的一项，不必挑“看起来更好”的答案。</p>
+          <div id="options" class="options"></div>
+          <div class="quiz-foot"><span>没有标准答案</span><button class="text-button" id="nextBtn" disabled>下一题 →</button></div>
+        </div>
+      </section>
+
+      <section id="resultView" class="view">
+        <div class="result-top">
+          <div class="eyebrow">YOUR PERSONALITY SNAPSHOT</div>
+          <div class="result-title-row"><div><p class="muted-label">本次探索结果</p><h1 id="resultName">温柔的观察者</h1></div><span class="result-stamp">✦</span></div>
+          <p id="resultSummary" class="result-summary"></p>
+          <div class="result-tags" id="resultTags"></div>
+        </div>
+        <div class="report-grid">
+          <article class="panel chart-panel">
+            <div class="panel-heading"><div><span class="eyebrow">YOUR SIX DIMENSIONS</span><h2>性格维度地图</h2></div><span class="pill">0–100</span></div>
+            <div class="chart-wrap"><canvas id="radarChart" width="600" height="520" aria-label="六维人格雷达图"></canvas></div>
+            <div id="dimensionLegend" class="dimension-legend"></div>
+          </article>
+          <article class="panel">
+            <span class="eyebrow">A CLOSER LOOK</span><h2>你的优势与提醒</h2>
+            <div id="strengths" class="insight-list"></div>
+          </article>
+        </div>
+        <article class="panel ai-panel">
+          <div class="panel-heading"><div><span class="eyebrow">AI REFLECTION</span><h2>更深入的个性化解读</h2></div><span class="ai-chip">AI 可选</span></div>
+          <p class="muted">可连接自己的 AI 服务，基于本次六维得分生成一份更贴近你的解读。未配置时也能查看内置分析。</p>
+          <div id="aiReport" class="ai-report"></div>
+          <div class="ai-actions"><button class="secondary-button" id="aiBtn">生成 AI 深度解读</button><span id="aiStatus" class="small-note">需要配置服务端 API Key</span></div>
+        </article>
+        <div class="result-actions">
+          <button class="primary-button" id="shareBtn">分享结果 ↗</button>
+          <button class="secondary-button" id="downloadBtn">保存报告图片</button>
+          <button class="secondary-button" id="againBtn">重新测试</button>
+        </div>
+        <p class="disclaimer">人格类型是对本次回答的趣味归纳。状态、环境与理解方式都会影响答案，请把报告当作一面轻松的镜子。</p>
+      </section>
+
+      <section id="historyView" class="view">
+        <div class="history-head"><button class="back-button" id="homeNav">← 返回</button><div class="eyebrow">YOUR JOURNEY</div><h1>测试记录</h1><p>记录保存在当前设备的浏览器中，不会自动上传。</p></div>
+        <div id="historyList" class="history-list"></div>
+        <button class="text-button danger-text" id="clearHistoryBtn">清空本机记录</button>
+      </section>
+    </main>
+    <footer>拾光人格实验室 <span>·</span> 一次轻松的自我探索</footer>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
